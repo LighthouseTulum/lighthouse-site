@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-metal="bronze">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lighthouse Church Tulum</title>
+<meta name="description" content="A church community in Tulum, centered on Jesus. Sundays at 10:00 AM, in person and online, in English and Spanish.">
+<meta name="theme-color" content="#0b2a3a">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/touch-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lighthouse Church Tulum">
+<meta property="og:title" content="Lighthouse Church Tulum">
+<meta property="og:description" content="The light of Jesus in Tulum. Sundays, 10:00 AM.">
+<meta property="og:url" content="https://lighthouse-church.sovereign-origin.com/">
+<meta property="og:image" content="https://lighthouse-church.sovereign-origin.com/img/share-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A tall lighthouse above the sea at night, its beam crossing the stars and its door glowing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lighthouse Church Tulum">
+<meta name="twitter:description" content="The light of Jesus in Tulum. Sundays, 10:00 AM.">
+<meta name="twitter:image" content="https://lighthouse-church.sovereign-origin.com/img/share-1.jpg">
+<script>/* less motion starts at the door; the language chosen last time comes back */(function(d){d.className='js';try{if(location.hash.length>1)d.classList.add('deep');if(matchMedia('(prefers-reduced-motion:reduce)').matches)d.classList.add('back');if(localStorage.lhcLang==='es'){d.lang='es';d.classList.add('wait')}}catch(e){}})(document.documentElement)</script>
+<link rel="preload" as="image" href="img/vast-p.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="img/vast-l.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/serif.woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="inside.css">
+</head>
+<body data-at="far">
+<div id="place" aria-hidden="true">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="img/vast-p.webp"><img class="open" src="img/vast-l.webp" alt="" fetchpriority="high"></picture>
+  <img class="mid" alt=""><img class="door" alt=""><img class="bright" alt="">
+  <canvas class="live"></canvas><canvas class="snap"></canvas>
+</div>
+
+<div id="out" class="sea">
+<header><a class="logo" href="#" aria-label="Lighthouse Church Tulum" data-ia="aria-label"><img src="img/logo.webp" width="700" height="162" alt=""></a><nav class="lang" aria-label="Language" data-ia="aria-label"><button type="button" data-l="en" lang="en">English</button><i aria-hidden="true"></i><button type="button" data-l="es" lang="es">Español</button></nav><button class="btn sunday" type="button" data-i>Come this Sunday</button></header>
+<main>
+  <h1 tabindex="-1" data-i>The light of Jesus in&nbsp;Tulum</h1>
+  <button class="in" type="button" aria-label="Go in through the door" data-ia="aria-label"></button>
+  <p class="more"><button class="btn sunday" type="button" data-i>Come this Sunday</button><button class="skip" type="button" data-i>Skip</button></p>
+</main>
+</div>
+
+<div id="hall" class="hall" hidden>
+<header><a class="logo" href="./" aria-label="Lighthouse Church Tulum" data-ia="aria-label"><img src="img/logo.webp" width="700" height="162" alt=""></a><nav class="lang" aria-label="Language" data-ia="aria-label"><button type="button" data-l="en" lang="en">English</button><i aria-hidden="true"></i><button type="button" data-l="es" lang="es">Español</button></nav></header>
+<main>
+<h1 class="sr" tabindex="-1" data-i>Main hall</h1>
+<div class="stone" aria-hidden="true"></div><canvas class="round" aria-hidden="true"></canvas><canvas class="melt" aria-hidden="true"></canvas>
+<div class="hero">
+  <p class="sr" id="how" data-i>Choose an archway.</p>
+  <nav class="arches" aria-label="Main hall" aria-describedby="how" data-ia="aria-label"></nav>
+  <div class="wall" aria-hidden="true"></div>
+  <p class="onfloor" aria-hidden="true" data-i>Go, and be<br>the church.</p>
+  <button class="turn left" type="button" aria-label="Move left" data-ia="aria-label"><svg viewBox="0 0 12 16" width="12" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2 3 8l6 6"/></svg><span data-i>Move</span></button><button class="turn right" type="button" aria-label="Move right" data-ia="aria-label"><span data-i>Move</span><svg viewBox="0 0 12 16" width="12" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 2 6 6-6 6"/></svg></button>
+</div>
+<div class="floor">
+<div class="panels" hidden><div class="glow" aria-hidden="true"><b></b></div><div class="say">
+<div class="open" id="p-watch" hidden>
+<section class="sec" id="s-watch" aria-labelledby="h-watch">
+<h2 id="h-watch" tabindex="-1" data-i>Watch sermons</h2>
+<div class="words" id="w-watch">
+<p data-i>We’re in person and online every Sunday.</p>
+<div class="acts"><a class="btn" href="https://www.youtube.com/@LighthouseTulum/streams" data-i>Watch sermons</a></div>
+</div>
+</section>
+<p class="end"><button class="ln shut" type="button" data-i>Close</button></p>
+</div>
+<div class="open" id="p-expect" hidden>
+<section class="sec" id="s-expect" aria-labelledby="h-expect">
+<h2 id="h-expect" tabindex="-1" data-i>What to expect</h2>
+<div class="words" id="w-expect">
+<p><span data-i>Next service:</span> <b data-sunday>Sunday</b>, <span data-i>10:00 AM</span></p>
+<div class="acts"><button class="btn" type="button" data-ics data-i>Add to calendar</button><a class="ln" href="https://www.youtube.com/@LighthouseTulum/streams" data-i>Watch sermons</a><button class="ln" type="button" data-friend data-i>Bring a friend</button></div>
+<p role="status" data-friend-said></p>
+<p data-i>We are a group of ordinary people seeking to serve an extraordinary God. We want worship to be relevant. When you attend Lighthouse Church, you can expect contemporary worship music and a fresh word from God. We want you to feel free to come in your casual clothing as we minister in a comfortable setting.</p>
+<p data-i>We’re in person and online every Sunday.</p>
+<img src="img/4531.webp" width="760" height="570" alt="The translator and Pastor Bruce at their microphones" data-ia="alt" loading="lazy">
+<h3 data-i>English and Spanish</h3>
+<p data-i>Please note we offer in-time Spanish translation at every service.</p>
+<p data-i>Some Sundays, like Communion Sunday in December, the service is in Spanish with English translation.</p>
+<h3 data-i>Children</h3>
+<p data-i>There is a Sunday class for children ages 5–12.</p>
+<h3 data-i>Where we meet</h3>
+<p><b>Na’at Paal Comunidad Educativa</b><br>Carretera Tulum–Cobá km 7, Colonia Tankah, Predio Fracción Dos, 77797 Tulum, Q.R.</p>
+</div>
+</section>
+<p class="end"><button class="ln shut" type="button" data-i>Close</button></p>
+</div>
+<div class="open" id="p-sunday" hidden>
+<section class="sec" id="s-sunday" aria-labelledby="h-sunday">
+<h2 id="h-sunday" tabindex="-1" data-i>Sunday service</h2>
+<div class="words">
+<p class="time" data-i>Sundays, 10:00 AM</p>
+<p><b>Na’at Paal Comunidad Educativa</b> Carretera Tulum–Cobá km 7</p>
+<p class="doors" data-i>Doors open 9:30.</p>
+<p data-i>Head to the classroom furthest from the parking lot.</p>
+<div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lighthouse%20Church%20-%20Tulum%2C%20Carretera%20Tulum-Cob%C3%A1%20km%207%2C%2077797%20Tulum%2C%20Q.R.&amp;destination_place_id=ChIJX6pfQavWT48RbmE84Yg8nGI" target="_blank" rel="noopener" data-i>Navigate</a><a class="ln" href="https://maps.app.goo.gl/ivwbzbEe8w4eDNXG7" target="_blank" rel="noopener" data-i>Open the map</a></div>
+</div>
+</section>
+<p class="end"><button class="ln shut" type="button" data-i>Close</button></p>
+</div>
+<div class="open" id="p-about" hidden>
+<section class="sec" id="s-about" aria-labelledby="h-about">
+<h2 id="h-about" tabindex="-1" data-i>Who we are</h2>
+<div class="words" id="w-about">
+<p data-i>A church community in Tulum, centered on Jesus. Grounded in Scripture. Growing together in faith. You’re welcome here.</p>
+<p data-i>We are an English-speaking non-denominational church made up of ordinary people, seeking to serve an extraordinary God. We offer contemporary worship in a casual environment.</p>
+<img src="img/penners.webp" width="900" height="1188" alt="Bruce and Karen Penner, smiling, with a cake" data-ia="alt" loading="lazy">
+<h3>Bruce &amp; Karen Penner</h3>
+<p data-i>Pastor Bruce and his wife Karen have had the privilege of leading our church since September 2022 when they moved to Tulum from British Columbia, Canada. They bring a sweet and humble attitude of service and are here to serve the Lord and people within the Tulum community.</p>
+<h3 data-i>Our vision</h3><p class="yet" lang="es">En inglés por ahora.</p>
+<div lang="en">
+      <p>Lighthouse Church is an international home for those who seek God’s presence.</p>
+      <p>As children of the Living God who first loved us, and guided by the Holy Spirit, we are called not only to be the light of Jesus in Tulum but also to disciple believers and empower them—according to their gifts—for the ministry of extending God’s love, grace and eternal life.</p>
+</div>
+<h3 data-i>Our core values</h3><p class="yet" lang="es">En inglés por ahora.</p>
+<div lang="en">
+      <p>Love the Lord your God with all your heart, with all your soul and with all your mind.</p>
+      <p>Love your neighbor as yourself.</p>
+</div>
+<h3 data-i>What we believe</h3><p class="yet" lang="es">En inglés por ahora.</p>
+      <div class="beliefs">
+        <details><summary data-i>God the Father</summary><p lang="en">God the Father is the creator and sustainer of the universe. He made man in his own image so we could have fellowship with him.</p></details>
+        <details><summary data-i>The Son</summary><p lang="en">Jesus the Son is the living Word of God. In and through him all things were created and are held together. Born of the Virgin Mary, he left heaven and became a man to redeem humankind.</p></details>
+        <details><summary data-i>The Holy Spirit</summary><p lang="en">The Holy Spirit has always existed. On the day of Pentecost he was given to the church in all his fullness. He is working in us to make us more Christ like. He empowers us to serve the Father. We believe in the baptism of the Holy Spirit and that he provides spiritual gifts for all believers.</p></details>
+        <p lang="en" class="ref trio"><span>Father, Son and Holy Spirit</span> Genesis 1:1, 26 | Colossians 1:16-17 | John 1:1 | Isaiah 7:14 | John 3:16 | Acts 2:1-12 | John 16:7-11 | Acts 8:14-17 | Acts 9:17 | Acts 10:45 | Acts 19:1-6</p>
+        <details><summary data-i>The Bible</summary><p lang="en">The Bible is the infallible Word of God. It is his only written witness to us. It is the final authority in matters of belief. It instructs and corrects and is our guide to living godly lives.</p><p lang="en" class="ref">2 Peter 1:20-21 | 2 Timothy 3:16-17</p></details>
+        <details><summary data-i>Salvation</summary><p lang="en">Salvation is a free gift. It is not earned by good works; rather it is given by God’s grace. That grace was provided when Jesus died on the cross for our sins. Salvation happens when, believing Jesus to be God’s one and only Son, we repent of our sin, believing Jesus died to forgive us of those sins and that he rose again on the third day. Salvation is a one-time event and can never be lost.</p><p lang="en" class="ref">Ephesians 2:8-9 | Romans 5:8 | Acts 3:19 | John 3:16 | Luke 24:6 | John 10:28-29</p></details>
+        <details><summary data-i>End times</summary><p lang="en">We believe Jesus could return at any moment. At that time each individual’s relationship with Christ will determine his eternal destiny.</p><p lang="en" class="ref">Acts 1:11 | Matthew 13:38-43 | Revelations 20:15</p></details>
+        <details><summary data-i>Christian life</summary><p lang="en">We grow as Christians though belief in and study of the Bible. Growth is enhanced when we submit to the Holy Spirit as our teacher. Furthermore, we believe in dedicating ourselves to attending worship and working to bring others to an understanding of who Jesus is.</p><p lang="en" class="ref">2 Timothy 3:16-17 | John 14:26 | Hebrews 10:24-25</p></details>
+        <details><summary data-i>Church</summary><p lang="en">We believe the mission of the church is to make disciples. The church exists for the purpose of worship, ministry, evangelism, discipleship, and fellowship. The two ordinances of the church are baptism and the Lord’s Supper. Water baptism is by immersion and symbolizes the death, burial and resurrection of Christ. It is also the outward sign of God’s inner work already done in the believer’s life. It is the believer’s witness that he now belongs to Christ. The Lord’s Supper is done in remembrance and honor of the sacrifice of Christ until he returns.</p><p lang="en" class="ref">Matthew 28:19-20 | Acts 2:42-47 | Acts 2:38,41 | Romans 6:3-4 | 1 Corinthians 12:26</p></details>
+      </div>
+<h3 data-i>Photos</h3><div class="gallery" data-gallery></div>
+</div>
+</section>
+<p class="end"><button class="ln shut" type="button" data-i>Close</button></p>
+</div>
+<div class="open" id="p-community" hidden>
+<section class="sec" id="s-community" aria-labelledby="h-community">
+<h2 id="h-community" tabindex="-1" data-i>Community groups</h2>
+<div class="words" id="w-community">
+<p data-i>Church life continues beyond Sunday.</p>
+<p data-i>Our home group and Bible studies offer opportunities to grow in faith and connect with others throughout the week. The Monday, Wednesday and Thursday groups currently meet in Aldea Savia Community. More home groups will be added soon in other locations across Tulum.</p>
+<div data-week></div>
+<p data-i>Groups are held primarily in English. Informal Spanish translation is usually available. Message us beforehand if you’ll need it.</p>
+<h3 data-i>Coming up</h3><div data-events></div>
+<h3 data-i>Lately</h3>
+<h4 data-i>Thanksgiving evening</h4><p class="date" data-i>November 2026</p>
+<p><span data-i>There was a bonfire, laughter, a shared meal, and above all, a community gathered with one purpose: to give thanks. Everyone had the opportunity to write on a stone, remembering Samuel’s words:</span> <span lang="en">“Thus far the Lord has helped us.”</span> <span class="ref" data-i>1 Samuel 7:12</span></p>
+<h4 data-i>Light of the World</h4><p class="date" data-i>Christmas Eve, December 24, 2026</p>
+<p data-i>Christmas songs, the Christmas story, candlelight and a potluck, to celebrate the birth of Jesus.</p>
+</div>
+</section>
+<p class="end"><button class="ln shut" type="button" data-i>Close</button></p>
+</div>
+<div class="open" id="p-outreach" hidden>
+<section class="sec" id="s-outreach" aria-labelledby="h-outreach">
+<h2 id="h-outreach" tabindex="-1" data-i>Community outreach</h2>
+<div class="words" id="w-outreach">
+<h3>Yucatan Outreach Ministries</h3>
+<p data-i>Lighthouse Church operates under the covering of <b>Yucatan Outreach Ministries</b>. We are dedicated to spreading the Good News of Jesus Christ across the Riviera Maya. In order to accomplish this mission, our desire is to plant Lighthouse Churches throughout the area.</p>
+<div class="acts"><a class="btn" href="#message" data-i>Send a message</a></div>
+</div>
+</section>
+<p class="end"><button class="ln shut" type="button" data-i>Close</button></p>
+</div>
+<div class="open" id="p-give" hidden>
+<section class="sec" id="s-give" aria-labelledby="h-give">
+<h2 id="h-give" tabindex="-1" data-i>Give</h2>
+<div class="words" id="w-give">
+<p data-nogive data-i>Thank you for your desire to give to Lighthouse Church. We are working toward a solution for generous people like you to give online. Please check back with us soon!</p>
+<div class="acts" hidden><a class="btn" data-give data-i>Give</a></div>
+</div>
+</section>
+<p class="end"><button class="ln shut" type="button" data-i>Close</button></p>
+</div>
+<div class="open" id="p-message" hidden>
+<section class="sec" id="s-message" aria-labelledby="h-message">
+<h2 id="h-message" tabindex="-1" data-i>Send a message</h2>
+<div class="words" id="w-message">
+<p data-i>Questions, concerns, a group you’d like to join: please feel free to reach out.</p>
+<p data-i>We’ll get in touch as soon as possible.</p>
+<form id="form" novalidate aria-labelledby="h-message">
+        <label><span data-i>What is it about?</span>
+          <select name="about">
+            <option value="" data-i>A question</option><option value="sunday" data-i>Coming on Sunday</option><option value="home" data-i>Home group, Mondays</option><option value="prayer" data-i>Prayer group, Tuesdays</option><option value="men" data-i>Men’s Bible study, Wednesdays</option><option value="women" data-i>Women’s Bible study, Thursdays</option><option value="gathering" data-i>Women’s monthly gathering</option><option value="chat" data-i>WhatsApp church chat</option>
+          </select></label>
+        <label><span data-i>Name</span><input name="name" autocomplete="name" required></label>
+        <label><span data-i>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i>WhatsApp number <i>if you like</i></span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label><span data-i>Message</span><textarea name="message" rows="5" maxlength="300" required></textarea></label>
+        <p class="count" aria-live="off"><span data-count>0</span> / 300</p>
+        <button class="btn" type="submit" data-i>Send message</button>
+        <p class="said" role="status" data-said></p>
+      </form>
+<h3 data-i>Other ways</h3><ul class="links"><li><a class="ln" href="https://www.youtube.com/@LighthouseTulum">YouTube</a></li><li><a class="ln" href="https://www.instagram.com/lighthousechurchtulum/">Instagram</a></li><li><a class="ln" href="https://www.facebook.com/profile.php?id=100064382601429">Facebook</a></li></ul>
+</div>
+</section>
+<p class="end"><button class="ln shut" type="button" data-i>Close</button></p>
+</div>
+</div></div>
+<footer class="foot">
+<div class="step" aria-hidden="true"></div>
+<div class="cols"><section><h2 data-i>Sundays, 10:00 AM</h2><p>Na’at Paal Comunidad Educativa<br>Carretera Tulum–Cobá km 7</p><p class="two"><a class="ln" href="https://maps.app.goo.gl/ivwbzbEe8w4eDNXG7" target="_blank" rel="noopener" data-i>Open the map</a><a class="ln" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lighthouse%20Church%20-%20Tulum%2C%20Carretera%20Tulum-Cob%C3%A1%20km%207%2C%2077797%20Tulum%2C%20Q.R.&amp;destination_place_id=ChIJX6pfQavWT48RbmE84Yg8nGI" target="_blank" rel="noopener" data-i>Navigate</a></p></section></div>
+<p class="note" data-i>Design draft. Not the church’s website.</p>
+</footer>
+</div>
+</main>
+</div>
+
+<div id="go" class="sea" hidden>
+<header><a class="logo" href="./" aria-label="Lighthouse Church Tulum" data-ia="aria-label"><img src="img/logo.webp" width="700" height="162" alt=""></a><nav class="lang" aria-label="Language" data-ia="aria-label"><button type="button" data-l="en" lang="en">English</button><i aria-hidden="true"></i><button type="button" data-l="es" lang="es">Español</button></nav><button class="btn sunday" type="button" data-i>Come this Sunday</button></header>
+<main>
+  <h1 tabindex="-1" data-i>Go, and be the&nbsp;church.</h1>
+  <p class="when"><b data-i>Sundays, 10:00 AM</b><br>Na’at Paal Comunidad Educativa,<br>Carretera Tulum–Cobá&nbsp;km&nbsp;7</p>
+  <p class="more"><a class="btn" href="https://maps.app.goo.gl/ivwbzbEe8w4eDNXG7" target="_blank" rel="noopener" data-i>Open the map</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lighthouse%20Church%20-%20Tulum%2C%20Carretera%20Tulum-Cob%C3%A1%20km%207%2C%2077797%20Tulum%2C%20Q.R.&amp;destination_place_id=ChIJX6pfQavWT48RbmE84Yg8nGI" target="_blank" rel="noopener"><span data-i>Navigate</span><svg class="route" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19.5" r="2.4"/><circle cx="19" cy="4.5" r="2.4"/><path d="M7.6 19.5H15a3.75 3.75 0 0 0 0-7.5H9a3.75 3.75 0 0 1 0-7.5h7.4" stroke-width="2" stroke-linecap="butt" stroke-dasharray="3 2.2"/></svg></a><a class="ln" href="#hall" data-i>Back to the main hall</a></p>
+</main>
+</div>
+
+<button class="mute" type="button" aria-pressed="false" aria-label="Sound" data-ia="aria-label"><span aria-hidden="true" data-mute>Sound off</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+<p class="draft" data-i>Design draft. Not the church’s website.</p>
+
+<div class="light" aria-hidden="true"></div>
+<dialog id="come" aria-labelledby="come-h">
+  <form method="dialog"><button class="x" aria-label="Close" data-i data-ia="aria-label">Close</button></form>
+  <h2 id="come-h" data-i>Come this Sunday</h2>
+  <p class="lead"><b data-sunday>Sunday</b>, <span data-i>10:00 AM</span><br><span data-i>Doors open 9:30.</span></p>
+  <p>Na’at Paal Comunidad Educativa, Carretera Tulum–Cobá km 7. <span data-i>Head to the classroom furthest from the parking lot.</span></p>
+  <p data-i>The service is in English and Spanish.</p>
+  <div class="acts"><a class="btn" href="https://maps.app.goo.gl/ivwbzbEe8w4eDNXG7" target="_blank" rel="noopener" data-i>Open the map</a><button class="ln" type="button" data-ics data-i>Add to calendar</button><a class="ln" href="https://www.youtube.com/@LighthouseTulum/streams" data-i>Watch online instead</a></div>
+</dialog>
+<noscript><style>.in,.more{display:none}</style></noscript>
+<script type="module" src="site.js"></script>
+</body>
+</html>
