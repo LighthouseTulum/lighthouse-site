@@ -1,4 +1,9 @@
-/* Inside: the stone church is the menu. .big: names on the wall. .small: names on the floor. The words come in light. */
+@font-face{font-family:"Note Book";src:url(fonts/hand-book.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Note Pen";src:url(fonts/hand-pen.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:"Note Carved";src:url(fonts/hand-carved.woff2) format("woff2");font-weight:700;font-display:swap}
+/* the three voices of the note: same words, same paper. a: an old book face, b: a calm pen, c: the carved capitals of the arch signs. ink: warm brown-black, never pure black */
+:root{--ink-note:#2c2017;--nf:"Note Book",Georgia,serif;--nw:400;--nw2:400;--nl:1.34;--ns:1.07;--nb:1}
+[data-hand=b]{--nf:"Note Pen","Segoe Script",cursive;--nw:500;--nw2:500;--nl:1.2;--ns:1.34;--nb:1.4;--ink-note:#33261b}
+[data-hand=c]{--nf:"Note Carved",Georgia,serif;--nw:700;--nw2:700;--nl:1.4;--ns:.99;--ink-note:#34271c}
+/* Inside: the stone church is the menu. .big: names on the wall. .small: names on the floor. The words come on a sheet of old paper. */
 #hall{position:absolute;inset:0;z-index:5;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;color:var(--cream);background:#2c251b;font-size:1.0625rem;line-height:1.5}
 #hall main{position:relative;overflow:hidden;overflow:clip}[data-at=hall] .draft{display:none}
 #hall :focus-visible{outline-color:var(--lamp)}.panels :focus-visible,.letter :focus-visible{outline-color:#176357!important}
@@ -12,47 +17,50 @@
 
 /* the round church */
 .hero{position:relative;z-index:2;overflow:hidden;overflow:clip;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}.hero.held{cursor:grabbing}
-.round,.melt{position:absolute;left:0;top:0;z-index:0;width:100%;height:var(--tall);pointer-events:none}.melt{opacity:0}
+.round,.melt{position:absolute;left:0;top:0;z-index:0;width:100%;height:var(--h);pointer-events:none}.melt{opacity:0}
+/* while the sheet opens the page rises: the foot of the room melts into the plain floor under it */
+.round:has(~.hero.open){-webkit-mask-image:linear-gradient(#000 calc(100% - var(--join,0px)),#0000);mask-image:linear-gradient(#000 calc(100% - var(--join,0px)),#0000)}
 .tag{position:absolute;z-index:2;padding:0;border:0;background:none;border-radius:8px;cursor:pointer;color:#0000}.tag span{position:absolute;inset:0;overflow:hidden;font-size:1rem}.tag:focus-visible{outline-offset:-3px}
 .tag.away{left:50%;top:50%;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}
 .onfloor{position:absolute;left:0;top:0;z-index:1;font-weight:700;text-transform:uppercase;letter-spacing:.14em;line-height:1.35;text-align:center;white-space:nowrap;color:var(--ink);pointer-events:none}
-.wall{position:absolute;left:0;top:0;z-index:3;height:0;color:#fff6e2;font-weight:700;text-align:center;white-space:nowrap;text-transform:uppercase;text-shadow:0 0 .05em #140d04b3,0 .02em .12em #140d04b3,0 .04em .3em #140d04b3}.wall span{position:absolute;left:0;top:0;cursor:pointer;transition:text-shadow .6s}.wall .lit{text-shadow:0 0 .04em #140d04,0 0 .08em #140d04,0 0 .12em #140d04,0 0 .2em #140d04,0 0 .3em #140d04e6,0 0 .6em #140d0480}[hidden].wall,.wall [hidden]{display:none}
-/* Move: small words with a gold light round them. The light breathes slowly, both together, and rests while the church turns */
-.turn{position:absolute;z-index:3;bottom:8px;display:flex;align-items:center;gap:5px;min-width:44px;min-height:44px;padding:0 16px;border:0;background:none;color:#4a2d05;font-size:13.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;transition:opacity .4s}.turn svg{width:.72em;height:.96em;overflow:visible;stroke-width:1.9}
-.turn::before{content:"";position:absolute;z-index:-1;inset:-7px -14px;background:radial-gradient(closest-side at 47% 53%,#ffe7adf5,#ffda8cbf 36%,#ffcf785c 66%,#ffc96600),radial-gradient(38% 34% at 66% 40%,#fff0c8b3,#ffe3a24d 60%,#ffd98a00),radial-gradient(34% 30% at 30% 62%,#ffeabbb3,#ffdd9540 62%,#ffd98a00)}
-.turn>*{text-shadow:0 0 3px #ffeec4,0 0 7px #ffe6ad}.turn.left{left:0}.turn.right{right:0}.turn.none{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
-.turn::before{animation:breath 5.6s ease-in-out infinite}.turning .turn::before{animation-play-state:paused}@keyframes breath{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.14)}}
+.wall{position:absolute;left:0;top:0;z-index:3;height:0;color:#fff6e2;font-weight:700;text-align:center;white-space:nowrap;text-transform:uppercase;text-shadow:0 0 .05em #140d04cc,0 .02em .12em #140d04cc,0 .04em .3em #140d04e6,0 0 .5em #140d0480}.wall span{position:absolute;left:0;top:0;cursor:pointer;transition:text-shadow .6s}.wall .lit{text-shadow:0 0 .04em #140d04,0 0 .08em #140d04,0 0 .12em #140d04,0 0 .2em #140d04,0 0 .3em #140d04,0 0 .5em #140d04b3,0 0 .8em #140d0480}[hidden].wall,.wall [hidden]{display:none}
+/* Look left, look right: words only, LOOK over LEFT, the arrow on the outer side, a soft gold light round them (round 2: no button shape). The light breathes slowly, both together, and rests while the church turns. The touch area is at least 44 px tall */
+.turn{-webkit-appearance:none;appearance:none;position:absolute;z-index:3;bottom:10px;display:flex;align-items:center;gap:6px;min-width:44px;min-height:52px;padding:0 14px;border:0;background:none;color:#4a2d05;font:700 13px/1.16 var(--sans);letter-spacing:.07em;text-align:center;text-transform:uppercase;white-space:nowrap;transition:opacity .4s}
+.turn svg{flex:none;width:.6em;height:1.7em;overflow:visible;stroke-width:1.9}.turn span{display:block;text-align:center}.turn:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.turn::before{content:"";position:absolute;z-index:-1;inset:-4px -12px;background:radial-gradient(closest-side at 47% 53%,#ffe7adf5,#ffda8cbf 36%,#ffcf785c 66%,#ffc96600),radial-gradient(38% 34% at 66% 40%,#fff0c8b3,#ffe3a24d 60%,#ffd98a00),radial-gradient(34% 30% at 30% 62%,#ffeabbb3,#ffdd9540 62%,#ffd98a00);animation:breath 5.6s ease-in-out infinite}.turning .turn::before{animation-play-state:paused}@keyframes breath{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.14)}}
+.turn>*{text-shadow:0 0 3px #ffeec4,0 0 7px #ffe6ad}.turn.left{left:2px}.turn.right{right:2px}.turn.none{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 @media(prefers-reduced-motion:reduce){.turn::before{animation:none!important}}
-.big .turn{font-size:14px;bottom:12px;padding:0 var(--pad)}.big .turn svg{width:.62em;height:.82em;stroke-width:1.7}.big .turn::before{inset:-2px calc(var(--pad) - 32px)}.hero.out>*{opacity:0;transition:opacity .4s}
+@media(max-width:360px){.turn{padding:0 8px;gap:4px;font-size:13px;letter-spacing:.02em}.turn::before{inset:-2px -4px}}
+.big .turn{font-size:13px;bottom:12px;padding:0 18px}.big .turn.left{left:calc(var(--pad) - 18px)}.big .turn.right{right:calc(var(--pad) - 18px)}.big .turn::before{inset:-6px -16px}.hero.out>*{opacity:0;transition:opacity .4s}
 
-/* the floor goes on down the page; the words lie in the light on it */
-#hall main{display:flex;flex-direction:column;background:#2c251b;min-height:calc(100% - 56px)}.big #hall main{min-height:100%}.hero{flex:none}.stone{position:absolute;inset:0;background:url(img/floor.webp) 50% var(--seam)/var(--slab) auto}
-.floor{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
-.panels{position:relative;margin-top:-120px;padding-top:120px;color:var(--ink)}
-.glow{--in:110px;--m:linear-gradient(#0000,#000 var(--in));position:absolute;inset:0 0 -86px;-webkit-mask-image:var(--m);mask-image:var(--m)}
-.glow b{position:absolute;inset:0;background:radial-gradient(ellipse 60% 460px at var(--ax) 100px,#fff6e2cc,#fff6e200),#f6e9cc99;-webkit-mask-image:radial-gradient(circle at var(--ax) 0,#000 calc(var(--r) - 300px),#0000 var(--r));mask-image:radial-gradient(circle at var(--ax) 0,#000 calc(var(--r) - 300px),#0000 var(--r))}
-.say{position:relative;-webkit-mask-image:linear-gradient(#000 calc(var(--say) - 220px),#0000 var(--say));mask-image:linear-gradient(#000 calc(var(--say) - 220px),#0000 var(--say))}
-.done .glow b,.done .say{-webkit-mask-image:none;mask-image:none}
+/* the note on the floor, and the sheet it opens into: one leaf of old bond paper. .lay lies a little crooked and straightens; .paper is cut to size by inside.js, its edges almost straight; .under is its thickness; .cast its shadow on the stone. Nothing is ever stretched */
+#hall main{display:flex;flex-direction:column;background:#2c251b;min-height:calc(100% - 56px)}.big #hall main{min-height:100%}.hero{flex:none}.stone{position:absolute;inset:0;background:linear-gradient(#2a1d0c73,#2a1d0c73),url("img/floor.webp") 50% 100%/max(560px,70vw) auto}
+.floor{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;pointer-events:none}.foot,.say{pointer-events:auto}
+.panels{--ink:#2b2017;position:relative;margin-top:calc(var(--top) - var(--h));min-height:max(var(--h) - var(--top),var(--hold,0px));color:var(--ink)}.hero.open~.floor .panels{min-height:max(var(--h) - var(--top) + 60px,var(--hold,0px));margin-bottom:64px}
+.lay{position:absolute;left:0;top:0;width:100%;will-change:transform;transform-origin:50% calc(var(--note)/2)}.lay>*{pointer-events:none}
+.paper,.under{position:absolute;inset:-6px 0}.paper{background:url("img/paper.webp") 50% 0/360px 360px}.under{display:none}
+/* only on the note: the light from the sea arch, the fold it was kept in, a little age along its edges */
+.paper::after{content:"";position:absolute;inset:6px calc(50% - var(--half)) auto;height:var(--note);opacity:var(--shut,1);background:linear-gradient(#7a5a2600 calc(var(--fold) - 32px),#7a5a2612 var(--fold),#ffffff40 calc(var(--fold) + 9px),#ffffff00 calc(var(--fold) + 40px)),linear-gradient(176deg,#fff8dc99,#fff8dc00 44%,#7a5a2a24)}
+.cast{position:absolute;inset:0 0 auto;height:var(--note);opacity:var(--shut2,1)}.cast i{position:absolute;inset:0;filter:blur(1.6px)}.cast i+i{filter:blur(9px)}.cast i::before{content:"";position:absolute;inset:2px 0 -3px;background:#2a1a0662;transform:scaleX(var(--wide))}.cast i+i::before{inset:4px 0 -9px;background:#2a1a0644;transform:scaleX(var(--wide))}
+.lay::before,.lay::after{content:"";position:absolute;left:0;right:0;height:16px;opacity:var(--open,0)}.lay::before{bottom:calc(100% - 3px);background:linear-gradient(#2a1a0600,#2a1a0609 45%,#2a1a0626)}.lay::after{top:calc(100% - 3px);height:26px;background:linear-gradient(#2a1a0633,#2a1a060f 45%,#2a1a0600);transform:translateY(var(--foot,0px))}
+.ask{position:absolute;left:50%;top:0;translate:-50% 0;padding:1.3em 1.05em 1.2em 1.2em;color:var(--ink-note);font-family:var(--nf);font-weight:var(--nw);line-height:var(--nl);text-align:left;text-wrap:wrap}.ask p{font-weight:var(--nw2);font-size:calc(1.06em*var(--ns));line-height:1.26}.ask li{font-size:calc(1em*var(--ns))}.ask ol{margin:.75em 0 0;padding:0 0 0 1.35em;list-style:none;counter-reset:n}.ask li{position:relative;counter-increment:n}.ask li+li{margin-top:.5em}.ask li::before{content:counter(n) ".";position:absolute;left:-1.35em;color:#7d5f33;font-weight:var(--nw2)}
+.big .ask{padding:1.1em 1em 1em 1.1em;line-height:1.2}.big .ask li+li{margin-top:.35em}.big .ask ol{margin-top:.55em}.tight~.floor .ask{padding:.85em .95em .75em 1.05em;line-height:1.17}.tight~.floor .ask ol{margin-top:.5em}.tight~.floor .ask li+li{margin-top:.32em}.say{position:relative;padding-top:10px}
 .open{padding:32px 24px 48px}
-.sec{max-width:40rem;margin:0 auto}.sec+.sec{margin-top:32px;padding-top:32px;border-top:1px solid #10292f40}
+.sec{max-width:40rem;margin:0 auto}.sec+.sec{margin-top:32px;padding-top:32px;border-top:1px solid #5a3c1459}
 #hall h2{font-size:1.125rem;line-height:1.35;letter-spacing:.13em}
 .words h3{font-size:1rem;line-height:1.35;letter-spacing:.09em;margin-top:28px}.words h4{font-size:1rem;line-height:1.4;letter-spacing:.05em;margin-top:20px}.words p{margin-top:10px;max-width:38em}.words h3+p,.words h4+p{margin-top:4px}.words .at+p,.words .date+p{margin-top:4px}.words h3+.yet+div>p:first-child{margin-top:8px}.words>h3:first-child{margin-top:16px}.words>.time{margin-top:12px;font-size:1.375rem;line-height:1.3;font-weight:700}.words>.btn{margin-top:16px}
 .words img{width:100%;height:auto;margin-top:24px;border-radius:3px}.at,.date{font-weight:700;color:#07332d}.ref{font-size:1rem}span.ref{display:block;margin-top:4px}.ref>span{display:block}
 .yet{display:none}[lang=es] .yet{display:block;font-weight:700;color:#07332d}
-[data-week]{margin-top:24px}.grp{padding:20px 0 22px;border-top:1px solid #10292f40}.grp h3{margin:0}.grp .btn{margin-top:14px}[data-week]+p{margin-top:0;padding-top:20px;border-top:1px solid #10292f40}[data-events] .acts{margin-top:4px}
-details{border-top:1px solid #10292f40}.beliefs{margin-top:12px}summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:6px 0;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.375rem;line-height:1;font-weight:400}[open]>summary::after{content:"\2212"}details p{margin:0 0 12px!important}.trio{margin:16px 0!important}
+[data-week]{margin-top:24px}.grp{padding:20px 0 22px;border-top:1px solid #5a3c1459}.grp h3{margin:0}.grp .btn{margin-top:14px}[data-week]+p{margin-top:0;padding-top:20px;border-top:1px solid #5a3c1459}[data-events] .acts{margin-top:4px}
+details{border-top:1px solid #5a3c1459}.beliefs{margin-top:12px}summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:6px 0;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.375rem;line-height:1;font-weight:400}[open]>summary::after{content:"\2212"}details p{margin:0 0 12px!important}.trio{margin:16px 0!important}
 .gallery{columns:2;column-gap:12px;margin-top:12px}.gallery img{margin:0 0 12px!important;break-inside:avoid}
 #p-sunday p>b:first-child{display:block}
-.end{max-width:40rem;margin:32px auto 0;border-top:1px solid #10292f40;padding-top:8px}
+.end{max-width:40rem;margin:32px auto 0;border-top:1px solid #5a3c1459;padding-top:8px}
 
-/* an upright phone: the picture is low, so the light on the floor starts lower too */
-.small .hero{overflow:clip visible}.small .turn{bottom:-28px}
-.small .stone::after{content:"";position:absolute;inset:0;background:#d5c6a9;opacity:calc(.6 - .6*var(--q,0))} /* with nothing open the slabs are as faint as under the words; round.js knows the same number */
-.small .floor::after{flex:1 0 auto}.small .foot{flex:1 0 auto}.small .panels{margin-top:-64px;padding-top:64px}.small .glow{--in:64px}.small .open{padding-top:30px}.words .acts{margin-top:14px;gap:4px 22px}.words .ln{min-height:32px}
+.small .open{padding-top:30px}.words .acts{margin-top:14px;gap:4px 22px}.words .ln{min-height:32px}
 
-.floor::after{content:"";order:1;flex:none;height:86px}.foot{order:2}
 /* the foot of the page: a low marble step the whole way across, and below it the same floor in shade */
-.foot{position:relative;padding:28px 24px calc(34px + env(safe-area-inset-bottom));margin-top:auto;font-size:.875rem;line-height:1.45}.foot::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#0d0904f0,#120d07d9 22px,#17120ac7 64px,#17120acc)}
+.foot{--safe:env(safe-area-inset-bottom,0px);position:relative;margin-top:30px;padding:28px 24px calc(34px + env(safe-area-inset-bottom));font-size:.875rem;line-height:1.45}.foot::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#0d0904f0,#120d07d9 22px,#17120ac7 64px,#17120acc)}
 .step{position:absolute;left:0;right:0;top:-30px;height:30px;background:linear-gradient(#fffaf000,#fffaf000 1px,#fffaf0cc 1px,#fff3dc8c 3px,#f3e4c366 12px,#fff3da99 14px,#fff6e4cc 15.5px,#f6e7c8b3 17px,#6b5a3a99 18px,#5a4a2da6 21px,#43361fd9 28px,#1d160be6),linear-gradient(90deg,#4a381c59 1px,#fff6 1px 2px,#0000 2px) 50% 0/187px 17px repeat-x,linear-gradient(90deg,#1d160ba6 1px,#d9c79a59 1px 2px,#0000 2px) calc(50% + 70px) 17px/187px 13px repeat-x,url("img/floor.webp") 0 -30px/520px auto}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 12px;max-width:64rem;margin:0 auto}#hall .foot h2{margin:0 0 10px;font-size:.8125rem;line-height:1.3;letter-spacing:.12em}.foot ul{margin:0;padding:0;list-style:none}.foot p{margin:0;line-height:25px}.foot .two{display:flex;gap:18px}
 .foot li a,.foot .ln{display:block;width:fit-content;min-height:0;padding:0;line-height:25px;color:inherit;font-weight:400;text-decoration:none}.foot li a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--lamp)}.foot .ln{text-decoration:underline;text-decoration-color:var(--lamp);text-decoration-thickness:1px;text-underline-offset:4px}
@@ -66,5 +74,5 @@ form label{color:#071d27;display:block;margin-top:16px;font-weight:700}form{marg
  .words img[src*=penners]{width:21rem}.words img[src*="4531"]{width:32rem}[data-week]{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.gallery{columns:3}
  .foot{padding:36px 48px 40px}}
 @media(max-height:480px){.small #hall header{position:relative}}
-/* a phone on its side: the floor words and Move may stand past the low edge of the picture, on the floor that goes on */
-@media(max-height:520px){.big .hero{overflow:clip visible}.big .turn{bottom:-32px}}
+/* a phone on its side: a lower top row, so the floor has room for the note */
+@media(max-height:520px){.big .ask{padding:.95em 1em .85em 1.1em;line-height:1.2}.big .ask ol{margin-top:.45em}.big .ask li+li{margin-top:.25em}.big #hall header{height:56px;margin-bottom:-56px}.big #hall .logo img{width:130px}.big .turn{bottom:4px}}

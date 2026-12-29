@@ -10,8 +10,8 @@ export const ES={
 'Sound':'Sonido','Sound on':'Con sonido','Sound off':'Sin sonido',
 'Design draft. Not the church’s website.':'Borrador de diseño. No es el sitio de la iglesia.',
 'Close':'Cerrar',
-'Choose an archway.':'Elige un arco.',
-'Move':'Girar','Move left':'Girar a la izquierda','Move right':'Girar a la derecha',
+'This view is interactive, like real life.':'Esta vista es interactiva, como la vida real.','Swipe left or right to look around.':'Desliza a la izquierda o a la derecha para mirar alrededor.','Click an archway for more information.':'Haz clic en un arco para más información.','And when you’re ready to leave, click the big doorway in the middle.':'Y cuando quieras salir, haz clic en la puerta grande del centro.',
+'Look<br>left':'Mirar<br>izquierda','Look<br>right':'Mirar<br>derecha','Look left, more archways':'Mirar a la izquierda, más arcos','Look right, more archways':'Mirar a la derecha, más arcos',
 'Sunday':'Domingo','Our church':'Nuestra iglesia','Take part':'Participa',
 // ---- the walk, the door, the way out
 'The light of Jesus in&nbsp;Tulum':'La luz de Jesús en&nbsp;Tulum',
@@ -26,7 +26,7 @@ export const ES={
 'Who<br>we are':'Quiénes<br>somos','Who we are':'Quiénes somos',
 'Community<br>groups':'Grupos<br>comunitarios','Community groups':'Grupos comunitarios',
 'Community<br>outreach':'Ayuda a la<br>comunidad','Community outreach':'Ayuda a la comunidad',
-'Give':'Dar',
+'Donate':'Donar',
 'What to expect':'Qué esperar','What to<br>expect':'Qué<br>esperar',
 'Send a message':'Envía un mensaje','Send a<br>message':'Envía un<br>mensaje','Watch<br>sermons':'Ver los<br>sermones',
 // ---- Sunday
