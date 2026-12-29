@@ -71,7 +71,7 @@ form label{color:#071d27;display:block;margin-top:16px;font-weight:700}form{marg
 @media(min-width:700px){.open{padding:48px 32px 48px}.foot{padding-inline:32px}#hall .logo img{width:150px}.cols{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px 32px}}
 @media(min-width:1000px){#hall{font-size:1.125rem}#hall h2{font-size:1.375rem}.words h3,.words h4{font-size:1.125rem}.open{padding:48px 48px 64px}
  .sec{display:grid;grid-template-columns:15rem minmax(0,40rem);gap:0 4rem;max-width:59rem}.sec>.words>:first-child{margin-top:0}.sec>h2+.words>.time{margin-top:-2px}.end{max-width:59rem;padding-left:19rem}
- .words img[src*=penners]{width:21rem}.words img[src*="4531"]{width:32rem}[data-week]{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.gallery{columns:3}
+ .words img[src*=penners],.words img[src*="leadership/"]{width:21rem;max-width:100%}.words img[src*="4531"]{width:32rem}[data-week]{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.gallery{columns:3}
  .foot{padding:36px 48px 40px}}
 @media(max-height:480px){.small #hall header{position:relative}}
 /* a phone on its side: a lower top row, so the floor has room for the note */
