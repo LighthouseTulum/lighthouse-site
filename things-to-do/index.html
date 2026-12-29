@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to Do in Tulum · Lighthouse Church Tulum</title>
+<meta name="description" content="A visitor's guide to Tulum from Lighthouse Church Tulum: beaches, cenotes, ruins, where to eat and practical tips.">
+<link rel="icon" href="https://i0.wp.com/lighthousechurch.com.mx/wp-content/uploads/2025/08/cropped-favicon_1.png?fit=192%2C192&ssl=1">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,800;1,9..144,900&display=swap" rel="stylesheet">
+<style>
+  /* Brand tokens and patterns from lighthousechurch.com.mx */
+  :root {
+    --deep: #10363A;
+    --teal: #3A9B8F;
+    --sand: #D1AF8C;
+    --sand-light: #DFD8C5;
+    --text-dark: #1e3a3d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--deep); color: #fff;
+    font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; }
+  .inner { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  .label {
+    font: 600 12px/1.4 "DM Sans", sans-serif; text-transform: uppercase; letter-spacing: 5px;
+  }
+  .display {
+    font-family: Fraunces, Georgia, serif; font-style: italic; font-weight: 900;
+    text-transform: lowercase; letter-spacing: .01em; line-height: 1;
+  }
+  .btn {
+    display: inline-block; background: var(--teal); color: #fff; text-decoration: none;
+    font: 500 15px "DM Sans", sans-serif; padding: 12px 24px; border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,.5);
+  }
+
+  /* Hero: same photo, tint and header as the main site */
+  .hero {
+    position: relative; min-height: 680px;
+    background: linear-gradient(180deg, rgba(16,54,58,.72) 0%, rgba(16,54,58,.45) 40%, rgba(16,54,58,.55) 75%, var(--deep) 100%),
+                url(img/hero.jpg) 18% 30% / cover no-repeat;
+  }
+  .topbar { position: relative; display: flex; justify-content: center; align-items: center; padding: 24px 20px 10px; }
+  .topbar .logo { display: block; width: 400px; max-width: 62%; }
+  .social { position: absolute; left: 40px; top: 50%; transform: translateY(-50%); display: flex; gap: 22px; }
+  .social a { display: block; width: 20px; height: 20px; color: var(--sand-light); }
+  .social svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+  .hero-copy { text-align: center; margin-top: 90px; }
+  .hero h1 { font-size: clamp(46px, 9vw, 96px); margin: 0 0 14px; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+  .hero p { max-width: 560px; margin: 0 auto; font-size: 17px; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .hero-box {
+    position: absolute; right: 0; bottom: 70px; background: var(--sand-light); color: var(--deep);
+    border-radius: 15px 0 0 15px; padding: 22px 34px 34px; max-width: 420px;
+  }
+  .hero-box .label { font-weight: 700; }
+  .hero-btns { position: absolute; right: 40px; bottom: 46px; display: flex; gap: 10px; }
+
+  /* Section nav */
+  .nav { padding: 40px 0 10px; text-align: center; }
+  .nav .label { color: var(--sand); margin-bottom: 14px; }
+  .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .nav-links .btn { padding: 9px 18px; font-size: 14px; }
+
+  /* Sections */
+  section { padding: 54px 0 60px; position: relative; }
+  section.paper { background: #5fb1a6 url(img/paper-teal.jpg) center / cover; }
+  .tab {
+    display: inline-block; background: var(--sand-light); color: var(--deep);
+    border-radius: 0 15px 15px 0; padding: 18px 40px 20px max(20px, calc((100vw - 1000px) / 2 + 20px));
+    box-shadow: 0 0 10px rgba(0,0,0,.35); margin-bottom: 26px;
+  }
+  .tab h2 { font-size: clamp(34px, 5vw, 48px); margin: 4px 0 0; }
+  .tab .label { font-size: 11px; color: var(--teal); }
+  .lede { max-width: 720px; margin: 0 0 22px; font-size: 17px; }
+  section.paper .lede { color: #0e2e31; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card {
+    border-radius: 5px; padding: 18px 20px; break-inside: avoid;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  }
+  section.paper .card { background: var(--sand-light); border: 0; color: var(--text-dark); box-shadow: 0 0 10px rgba(0,0,0,.25); }
+  .card h3 { font: 700 19px/1.25 "DM Sans", sans-serif; margin: 2px 0 6px; }
+  .card p { margin: 0; }
+  .card .label { font-size: 10.5px; letter-spacing: 3px; color: var(--sand); }
+  section.paper .card .label { color: var(--teal); }
+  .card.near { border-left: 5px solid var(--sand); }
+  section.paper .card.near { border-left: 5px solid var(--deep); }
+  ul.tips { margin: 0; padding-left: 18px; }
+  ul.tips li { margin: 5px 0; }
+
+  .note {
+    margin-top: 18px; border-radius: 5px; padding: 14px 18px;
+    background: var(--deep); color: #e8efed;
+  }
+  section:not(.paper) .note { background: var(--sand-light); color: var(--deep); }
+
+  .fees { width: 100%; border-collapse: collapse; background: var(--sand-light); color: var(--text-dark); border-radius: 5px; overflow: hidden; }
+  .fees th, .fees td { text-align: left; padding: 12px 16px; border-bottom: 1px solid rgba(16,54,58,.15); }
+  .fees th { background: var(--teal); color: #fff; font: 600 13px "DM Sans", sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+  .fees tr:last-child td { border-bottom: 0; }
+
+  /* About / closing */
+  .about { padding: 64px 0 40px; }
+  .about .cols { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: start; }
+  .about .logo { width: 220px; margin: 14px 0 16px; display: block; }
+  .about .label { color: #fff; }
+  .about h2 { font-size: 44px; margin: 0 0 14px; text-align: center; }
+  .about .vision { text-align: center; }
+  .about .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .small { font-size: 13px; opacity: .85; }
+  .foot { text-align: center; padding: 26px 20px 40px; font-size: 13px; opacity: .75; }
+
+  @media (max-width: 760px) {
+    .grid, .about .cols { grid-template-columns: 1fr; }
+    .hero { min-height: 0; padding-bottom: 30px; }
+    .topbar { flex-direction: column-reverse; gap: 16px; }
+    .topbar .logo { max-width: 80%; }
+    .social { position: static; transform: none; }
+    .hero-copy { margin-top: 48px; }
+    .hero-box { position: static; border-radius: 15px; margin: 40px 20px 0; max-width: none; }
+    .hero-btns { position: static; justify-content: center; margin-top: -22px; }
+    .label { letter-spacing: 3.5px; }
+    .tab { padding-right: 28px; }
+  }
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    body { font-size: 12.5px; }
+    .hero { min-height: 5.6in; }
+    .nav, .hero-btns { display: none; }
+    section { padding: 36px 0 40px; }
+    .tab { padding-left: 20px; }
+    .tab, .lede { break-after: avoid; }
+    .about { break-inside: avoid; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .about .cols { grid-template-columns: 1.1fr .9fr; }
+    .lede, .hero p { font-size: 13.5px; }
+    .card { padding: 12px 15px; }
+    .card h3 { font-size: 15px; }
+    .tab h2 { font-size: 34px; }
+    .hero h1 { font-size: 64px; }
+    .topbar { flex-direction: row; }
+    .social { position: absolute; transform: translateY(-50%); }
+    .fees { break-inside: avoid; }
+    .hero-box { position: absolute; margin: 0; border-radius: 15px 0 0 15px; max-width: 360px; bottom: 60px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="topbar">
+      <div class="social">
+        <a href="https://www.youtube.com/@LighthouseTulum" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=100064382601429" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.6V1h-3.6C10.1 1 9.3 3.9 9.3 5.8V8H7v4h2.3v11H14V12h3.2l.4-4H14z"/></svg></a>
+        <a href="https://www.instagram.com/lighthousechurchtulum" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      </div>
+      <a href="https://www.lighthousechurch.com.mx"><img class="logo" src="img/logo-sand.png" alt="Lighthouse Church Tulum"></a>
+    </div>
+    <div class="hero-copy inner">
+      <h1 class="display">what to do in tulum</h1>
+      <p>Beaches, cenotes, ruins, good food and practical tips, put together by your church family here in Tulum.</p>
+    </div>
+    <div class="hero-box">
+      <div class="label">A visitor guide from<br>Lighthouse Church Tulum</div>
+    </div>
+    <div class="hero-btns">
+      <a class="btn" href="#beaches">Start exploring</a>
+      <a class="btn" href="What-to-do-in-Tulum.pdf">Download PDF</a>
+    </div>
+  </header>
+
+  <nav class="nav inner">
+    <div class="label">Jump to</div>
+    <div class="nav-links">
+      <a class="btn" href="#essentials">Essentials</a>
+      <a class="btn" href="#beaches">Beaches</a>
+      <a class="btn" href="#ruins">Ruins</a>
+      <a class="btn" href="#cenotes">Cenotes</a>
+      <a class="btn" href="#eat">Where to eat</a>
+      <a class="btn" href="#trips">Day trips</a>
+    </div>
+  </nav>
+
+  <!-- Essentials -->
+  <section id="essentials">
+    <div class="tab"><div class="label">01 · Essentials</div><h2 class="display">know before you go</h2></div>
+    <div class="inner">
+      <div class="grid">
+        <div class="card">
+          <h3>Money</h3>
+          <ul class="tips">
+            <li>Carry <b>pesos in cash</b>. Cenotes, taco stands and colectivos rarely take cards.</li>
+            <li>Use ATMs <b>inside banks</b> and choose "decline conversion" so you're charged in pesos.</li>
+            <li>Beach-zone prices are often 2–3× what you'll pay in town.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Getting around</h3>
+          <ul class="tips">
+            <li><b>Bike</b>: the easiest way between town and the beach, and there's a bike path.</li>
+            <li><b>Taxi</b>: agree on the price <i>before</i> you get in.</li>
+            <li><b>Colectivos</b> (white vans) on Hwy 307 go cheaply to Akumal, Playa del Carmen and nearby cenotes.</li>
+            <li>Arriving: Tulum airport (TQO), Cancún (CUN), the ADO bus station downtown, or the Tren Maya.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Sun &amp; water</h3>
+          <ul class="tips">
+            <li>Use <b>biodegradable/reef-safe sunscreen</b>. Most cenotes require it, or ask you to rinse off.</li>
+            <li>Drink only bottled or purified water.</li>
+            <li>Watch the beach flags: <b>green</b> safe, <b>yellow</b> caution, <b>red</b> stay out.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Seaweed &amp; safety</h3>
+          <ul class="tips">
+            <li><b>Sargassum</b> (seaweed) is worst roughly April–September. Check a sargassum report before planning a beach day.</li>
+            <li>Emergencies: <b>911</b>.</li>
+            <li>Keep valuables out of sight on the beach and in cars.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beaches -->
+  <section id="beaches" class="paper">
+    <div class="tab"><div class="label">02 · Beaches</div><h2 class="display">public beaches</h2></div>
+    <div class="inner">
+      <p class="lede">All beaches in Mexico are public by law. These are the easiest places to get onto the sand without paying a beach club.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="label">Free</div>
+          <h3>Playa Pescadores</h3>
+          <p>Fishing boats, calm-ish water and a local feel, at the start of the hotel zone. Easy to reach by bike. Restaurants nearby.</p>
+        </div>
+        <div class="card">
+          <div class="label">Inside Parque del Jaguar</div>
+          <h3>Playa Santa Fe / Playa Ruinas</h3>
+          <p>Turquoise water right below the Mayan ruins. Rustic, with few services. Access can close when the surf is high.</p>
+        </div>
+        <div class="card">
+          <div class="label">Inside Parque del Jaguar</div>
+          <h3>Playa Paraíso</h3>
+          <p>The postcard beach: white sand and palm trees. Go early to avoid crowds. Bring water and shade.</p>
+        </div>
+        <div class="card">
+          <div class="label">Free</div>
+          <h3>Playa Las Palmas</h3>
+          <p>Quiet stretch south of the hotel zone with informal parking and no services. Pack in what you need and pack out your trash.</p>
+        </div>
+      </div>
+      <div class="note"><b>Tip:</b> Parking near the beaches is very limited, and drivers are often steered into paid beach-club lots. A bike or taxi is easier. Many beach clubs also offer free entry or a minimum spend, so ask before you sit down.</div>
+    </div>
+  </section>
+
+  <!-- Ruins -->
+  <section id="ruins">
+    <div class="tab"><div class="label">03 · History</div><h2 class="display">ruins &amp; jaguar park</h2></div>
+    <div class="inner">
+      <p class="lede">Tulum's clifftop Mayan city sits inside the new Parque del Jaguar, which also has bike paths and beach access. Go at opening time: it's cooler and much quieter.</p>
+      <table class="fees">
+        <tr><th>Entry (from July 20, 2026)</th><th>Foreign visitors</th><th>Mexican visitors</th></tr>
+        <tr><td>Parque del Jaguar</td><td>$100 MXN</td><td>Free</td></tr>
+        <tr><td>National Park + Archaeological Zone (ruins)</td><td>$165 MXN</td><td>$80 MXN (Mon–Sat)</td></tr>
+      </table>
+      <div class="note">Tulum residents with proof of address get in free. On <b>Sundays</b>, Mexican citizens and foreign residents of Mexico enter the ruins free. Children, seniors and people with disabilities are also exempt. Fees change, so bring cash and check at the gate.</div>
+    </div>
+  </section>
+
+  <!-- Cenotes -->
+  <section id="cenotes" class="paper">
+    <div class="tab"><div class="label">04 · Swim</div><h2 class="display">cenotes</h2></div>
+    <div class="inner">
+      <p class="lede">Cenotes are freshwater swimming holes in limestone caves, with crystal-clear water, and they're a must in Tulum. Expect roughly $150–500 MXN entry, cash only. Life jackets and lockers usually cost extra. Several of the best are on the <b>Tulum–Cobá road</b>, the same road as our church.</p>
+      <div class="grid">
+        <div class="card near">
+          <div class="label">Cobá road · near church</div>
+          <h3>Gran Cenote</h3>
+          <p>The classic: turtles, caverns and great snorkeling. Very popular, so arrive at opening (around 8 am).</p>
+        </div>
+        <div class="card near">
+          <div class="label">Cobá road · near church</div>
+          <h3>Cenote Calavera</h3>
+          <p>The "skull" cenote: three holes in the ground and a jump into the water below. Small, fun and cheaper.</p>
+        </div>
+        <div class="card near">
+          <div class="label">Cobá road</div>
+          <h3>Zacil-Ha &amp; Car Wash (Aktun Ha)</h3>
+          <p>Laid-back open-air cenotes, good for families and an easy swim.</p>
+        </div>
+        <div class="card">
+          <div class="label">Hwy 307 north</div>
+          <h3>Dos Ojos</h3>
+          <p>World-famous cave system for snorkeling and diving. A guided tour is worth it.</p>
+        </div>
+        <div class="card">
+          <div class="label">Tankah Bay</div>
+          <h3>Casa Cenote</h3>
+          <p>A mangrove-lined cenote that flows to the sea, just north of Tulum. Gentle and great for kids.</p>
+        </div>
+        <div class="card">
+          <div class="label">Hwy 307 north</div>
+          <h3>Cenote Azul &amp; Jardín del Edén</h3>
+          <p>Big, sunny open cenotes with cliff jumps, between Tulum and Playa del Carmen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eat -->
+  <section id="eat">
+    <div class="tab"><div class="label">05 · Eat</div><h2 class="display">where to eat</h2></div>
+    <div class="inner">
+      <p class="lede">Eat in town (<i>el pueblo</i>) for real flavor at local prices. Three tacos in town often cost what one costs on the beach.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="label">Tacos · dinner</div>
+          <h3>Antojitos La Chiapaneca</h3>
+          <p>A local favorite for tacos al pastor and salbutes. Evenings only, cash only, standing room.</p>
+        </div>
+        <div class="card">
+          <div class="label">Breakfast · lunch</div>
+          <h3>Taquería Honorio</h3>
+          <p>Yucatecan cochinita pibil and lechón tacos. Opens early and often sells out by early afternoon.</p>
+        </div>
+        <div class="card">
+          <div class="label">Tacos · grill</div>
+          <h3>El Asadero</h3>
+          <p>Grilled-meat tacos and plates, consistently rated among the best value in town.</p>
+        </div>
+        <div class="card">
+          <div class="label">Seafood</div>
+          <h3>El Camello Jr.</h3>
+          <p>No-frills seafood spot on the main avenue, known for huge ceviches and fish tacos.</p>
+        </div>
+        <div class="card">
+          <div class="label">Seafood</div>
+          <h3>Los Aguachiles</h3>
+          <p>Lively seafood cantina with aguachiles, tostadas and shrimp tacos.</p>
+        </div>
+        <div class="card">
+          <div class="label">Coffee · breakfast</div>
+          <h3>Don Cafeto &amp; Burrito Amor</h3>
+          <p>Easy, reliable picks downtown: classic Mexican breakfasts at Don Cafeto, and big burritos and smoothies at Burrito Amor.</p>
+        </div>
+        <div class="card">
+          <div class="label">Special night out</div>
+          <h3>Hartwood (beach road)</h3>
+          <p>Famous wood-fired restaurant in the hotel zone. Book ahead.</p>
+        </div>
+        <div class="card">
+          <div class="label">Treat</div>
+          <h3>Marquesitas &amp; elotes</h3>
+          <p>Look for evening street carts in the town square: crispy rolled marquesitas and corn on the cob.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day trips -->
+  <section id="trips" class="paper">
+    <div class="tab"><div class="label">06 · Explore</div><h2 class="display">day trips</h2></div>
+    <div class="inner">
+      <div class="grid">
+        <div class="card near">
+          <div class="label">45 min · Cobá road</div>
+          <h3>Cobá</h3>
+          <p>A huge Mayan city in the jungle. Rent a bike or pedicab to reach the pyramid, and stop at cenotes on the way.</p>
+        </div>
+        <div class="card">
+          <div class="label">25 min north</div>
+          <h3>Akumal</h3>
+          <p>Snorkel with sea turtles in the bay. Go with a certified guide and keep your distance from the turtles.</p>
+        </div>
+        <div class="card">
+          <div class="label">South</div>
+          <h3>Sian Ka'an &amp; Muyil</h3>
+          <p>A UNESCO biosphere with lagoons, dolphins, birds and floating canals. Combine it with the small, peaceful Muyil ruins.</p>
+        </div>
+        <div class="card">
+          <div class="label">2–2.5 hrs</div>
+          <h3>Bacalar</h3>
+          <p>The "lagoon of seven colors." Stay overnight if you can.</p>
+        </div>
+        <div class="card">
+          <div class="label">1.5–2 hrs</div>
+          <h3>Valladolid &amp; Chichén Itzá</h3>
+          <p>A colorful colonial town and a wonder of the world. Arrive at Chichén Itzá at opening time.</p>
+        </div>
+        <div class="card">
+          <div class="label">Family</div>
+          <h3>Xel-Há, Xcaret &amp; Xplor</h3>
+          <p>All-inclusive eco-parks for snorkeling and ziplines. Pricey, but great for kids.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about">
+    <div class="inner cols">
+      <div>
+        <div class="label">About</div>
+        <img class="logo" src="img/logo-sand.png" alt="Lighthouse Church Tulum">
+        <p>We are an English-speaking non-denominational church made up of ordinary people, seeking to serve an extraordinary God. We offer contemporary worship in a casual environment. Visitors are always welcome!</p>
+        <p class="small">Carretera Tulum–Cobá km 7, Colonia Tankah, Tulum, Q.R.</p>
+        <div class="btns">
+          <a class="btn" href="https://maps.app.goo.gl/aiFT6A3h5QCtSxP46">Find Us on Google Maps</a>
+          <a class="btn" href="https://www.lighthousechurch.com.mx">Visit our website</a>
+        </div>
+      </div>
+      <div class="vision">
+        <h2 class="display">enjoy tulum</h2>
+        <p>We hope this guide helps you make the most of your time here. If you'd like to worship with us while you're in town, you'll find everything you need on our website.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Prices and hours in Tulum change often, so please confirm before you go. Updated October 2026. · <a href="What-to-do-in-Tulum.pdf">Download as PDF</a></p>
+
+</body>
+</html>
