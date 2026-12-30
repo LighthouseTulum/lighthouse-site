@@ -48,7 +48,7 @@ export const ES={
 'Please note we offer in-time Spanish translation at every service.':'Por favor, tenga en cuenta que ofrecemos traducción al español en tiempo real en cada servicio.', // theirs, with "a tiempo" set right
 'Some Sundays, like Communion Sunday in December, the service is in Spanish with English translation.':'Algunos domingos, como el domingo de Santa Cena en diciembre, el servicio es en español con traducción al inglés.',
 'Children':'Niños',
-'There is a Sunday class for children ages 5–12.':'Hay una clase dominical para niños de 5 a 12 años.',
+'There is a Children’s ministry for children ages 5–12.':'Hay un ministerio de niños para niños de 5 a 12 años.',
 'Where we meet':'Dónde nos reunimos',
 // ---- who we are
 'A church community in Tulum, centered on Jesus. Grounded in Scripture. Growing together in faith. You’re welcome here.':'Una comunidad cristiana en Tulum, centrada en Jesús y fundamentada en la Biblia. Creciendo juntos en la fe. Aquí eres bienvenido.', // theirs
@@ -78,7 +78,15 @@ export const ES={
 'I’d like to join':'Quiero unirme','Join the WhatsApp chat':'Unirme al chat de WhatsApp','See Instagram':'Ver Instagram',
 'No dates to announce right now. New ones go out first on the church’s WhatsApp chat and on Instagram.':'Por ahora no hay fechas que anunciar. Las nuevas salen primero en el chat de WhatsApp de la iglesia y en Instagram.',
 // ---- outreach, giving
-'Lighthouse Church operates under the covering of <b>Yucatan Outreach Ministries</b>. We are dedicated to spreading the Good News of Jesus Christ across the Riviera Maya. In order to accomplish this mission, our desire is to plant Lighthouse Churches throughout the area.':'Lighthouse Church opera bajo la cobertura de <b>Yucatan Outreach Ministries</b>. Nos dedicamos a llevar las Buenas Nuevas de Jesucristo por toda la Riviera Maya. Para cumplir esta misión, deseamos plantar iglesias Lighthouse en toda la zona.',
+'Part of Yucatan Outreach Ministries (YOM)':'Parte de Yucatan Outreach Ministries (YOM)',
+'Lighthouse is one of the churches under Yucatan Outreach Ministries, a US non-profit (501(c)(3)) that plants and supports churches in the Yucatán: pastor training, building, Vacation Bible Schools, community outreach and health clinics. Because YOM is a US charity, gifts from the US through YOM are tax-deductible. More at':'Lighthouse es una de las iglesias que forman parte de Yucatan Outreach Ministries, una organización sin fines de lucro de EE. UU. (501(c)(3)) que planta y apoya iglesias en Yucatán: capacitación de pastores, construcción, Escuelas Bíblicas de Vacaciones, ayuda a la comunidad y clínicas de salud. Como YOM es una organización benéfica de EE. UU., las donaciones desde EE. UU. a través de YOM son deducibles de impuestos. Más información en',
+'Our sister church in Hondzonot':'Nuestra iglesia hermana en Hondzonot',
+'Also under YOM is the church in the Mayan village of Hondzonot, started in 2018 and led by Pastors Venancio and Gloria Puc, with services in Maya. Lighthouse stands with them in prayer, visits and giving. This Christmas we brought gifts to 50 children there, delivered on 24 December, and a church in Texas has committed to support them for the coming year.':'También forma parte de YOM la iglesia del pueblo maya de Hondzonot, iniciada en 2018 y dirigida por los pastores Venancio y Gloria Puc, con servicios en maya. Lighthouse los acompaña con oración, visitas y ofrendas. Esta Navidad les llevamos regalos a 50 niños, entregados el 24 de diciembre, y una iglesia de Texas se ha comprometido a apoyarlos durante el próximo año.',
+'Outreach in and around Tulum':'Ayuda a la comunidad en Tulum y sus alrededores',
+'Shelby and Lesley lead outreach and mission teams at Lighthouse. Recent examples:':'Shelby y Lesley dirigen los equipos de ayuda a la comunidad y de misiones en Lighthouse. Algunos ejemplos recientes:',
+'a community outreach evening at Unidad Deportiva Centro (19 December)':'una noche de ayuda a la comunidad en la Unidad Deportiva Centro (19 de diciembre)',
+'Christmas gifts for the children of Hondzonot':'regalos de Navidad para los niños de Hondzonot',
+'Follow this page for upcoming outreaches and ways to join in.':'Sigue esta página para conocer las próximas actividades de ayuda y cómo participar.',
 'Thank you for your desire to give to Lighthouse Church. We are working toward a solution for generous people like you to give online. Please check back with us soon!':'Gracias por tu deseo de dar a Lighthouse Church. Estamos buscando una solución para que personas generosas como tú puedan dar en línea. Vuelve a visitarnos pronto.',
 // ---- the message
 'Questions, concerns, a group you’d like to join: please feel free to reach out.':'Preguntas, inquietudes, un grupo al que quieras unirte: escríbenos con confianza.',
@@ -107,6 +115,11 @@ export const ES={
 'Home group, Thursdays':'Grupo en casa, jueves',
 'Our home groups and Bible studies offer opportunities to grow in faith and connect with others throughout the week. More home groups will be added soon in other locations across Tulum.':'Nuestros grupos en casa y estudios bíblicos ofrecen oportunidades para crecer en la fe y convivir con otras personas durante la semana. Pronto se añadirán más grupos en casa en otras zonas de Tulum.',
 'Leadership team':'Equipo de liderazgo',
+'Lead pastors':'Pastores principales',
+'We are an English-first church, with Spanish translation during the service.':'Somos una iglesia que se reúne primero en inglés, con traducción al español durante el servicio.',
+'Open in Google Maps':'Abrir en Google Maps',
+'Open in Google Maps: Lighthouse Church - Tulum':'Abrir en Google Maps: Lighthouse Church - Tulum',
+'A small street map: a pin for Lighthouse Church - Tulum, north-west of Tulum town. It opens Google Maps.':'Un pequeño mapa de calles: un marcador para Lighthouse Church - Tulum, al noroeste del pueblo de Tulum. Abre Google Maps.',
 'New! We now offer childcare during our Sunday services. Families welcome!':'Novedad: ahora ofrecemos cuidado de niños durante nuestros servicios dominicales. Las familias son bienvenidas.',
 'New Year’s Eve Gathering':'Reunión de Nochevieja',
 'Let’s gather and dance into 2027 together: music, dancing, food and good company, with your church family.':'Reunámonos y entremos bailando al 2027 juntos: música, baile, comida y buena compañía, con tu familia de la iglesia.',

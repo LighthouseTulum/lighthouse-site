@@ -76,3 +76,7 @@ form label{color:#071d27;display:block;margin-top:16px;font-weight:700}form{marg
 @media(max-height:480px){.small #hall header{position:relative}}
 /* a phone on its side: a lower top row, so the floor has room for the note */
 @media(max-height:520px){.big .ask{padding:.95em 1em .85em 1.1em;line-height:1.2}.big .ask ol{margin-top:.45em}.big .ask li+li{margin-top:.25em}.big #hall header{height:56px;margin-bottom:-56px}.big #hall .logo img{width:130px}.big .turn{bottom:4px}}
+
+.words .locator{margin-top:14px}.mapcard{display:block;width:30rem;max-width:100%;border-radius:3px;overflow:hidden}.mapcard img{display:block;width:100%;height:auto;margin:0}.mapcard:focus-visible{outline:3px solid #176357;outline-offset:3px}
+
+.words ul.bul{margin:10px 0 0;padding:0 0 0 1.25em;max-width:38em}.words ul.bul li{margin-top:4px}
