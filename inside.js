@@ -82,25 +82,38 @@ function notes(o){const y=S().yaw/D,[a,b]=stops.map((v,i)=>i).sort((a,b)=>Math.a
  lay.style.transform=`translate(${p.x*x}px,${p.y*w}px) rotate(${p.a*c}deg) scale(${1+(p.k-1)*c}) perspective(${Math.max(LIE.d,note.w*3)}px) rotateX(${(big?LIE.a*.4:LIE.a)*c}deg)`;lay.style.opacity=shown||b===undefined?1:1-ease((Math.abs((stops[a]-y)/(stops[a]-stops[b]))-.32)/.18)}
 
 // ---------- turning: slow and heavy, like a person ----------
-let turning=0
+let turning=0,held=null
+addEventListener('focusin',e=>{if(e.target!==held)held=null})
+const regain=()=>{const h=held;held=null;if(!h)return;const t=h.classList.contains('none')?(h===left?right:left):h;if(!t.classList.contains('none'))quiet(t)}
 const heavy=k=>{k=k**.92;return k*k*k*(k*(k*6-15)+10)}
 function fadeTo(change){const c=V.canvas;if(c.width){melt.width=c.width;melt.height=c.height;melt.getContext('2d').drawImage(c,0,0);change();melt.animate([{opacity:1},{opacity:0}],{duration:calm.matches?320:700,easing:'ease-in-out'})}else change()}
+// the end of a turn is read from the stops each frame: a resize in the middle (a phone turned over) moves them
 function turnTo(i,o={}){calmly();look=null;i=clamp(i,0,stops.length-1);const a=S().yaw,z=stops[i]*D;stop=i;cancelAnimationFrame(turning);turning=0;hero.dataset.stop=i-mid
  if(Math.abs(z-a)<.0005){S().yaw=z;put();V.draw();return}
  if(o.now){S().yaw=z;put();V.draw();return}
  if(calm.matches||!V.live){fadeTo(()=>{S().yaw=z;put();V.draw();paint()});return}
+ {const ae=document.activeElement;if(ae===left||ae===right)held=ae} // both buttons go while the room turns: the one that had focus gets it back when the turn is done
  left.classList.add('none');right.classList.add('none')
- const ms=o.ms||clamp(1250+Math.abs(z-a)*700,1400,1800),t0=performance.now(),f=n=>{const k=clamp((n-t0)/ms,0,1);S().yaw=a+(z-a)*heavy(k);turning=k<1?requestAnimationFrame(f):0;put();V.draw();paint()};turning=requestAnimationFrame(f)}
+ const ms=o.ms||clamp(1250+Math.abs(z-a)*700,1400,1800),t0=performance.now(),f=n=>{const k=clamp((n-t0)/ms,0,1);S().yaw=a+(stops[stop]*D-a)*heavy(k);turning=k<1?requestAnimationFrame(f):0;put();V.draw();paint();if(!turning)regain()};turning=requestAnimationFrame(f)}
 const step=d=>turnTo(stop+d)
-left.onclick=()=>{step(-1);if(stop===0)quiet(right)};right.onclick=()=>{step(1);if(stop===stops.length-1)quiet(left)}
-for(const k in tag)tag[k].addEventListener('focus',()=>{if(tag[k].classList.contains('away')||(tag[k].matches(':focus-visible')&&!seen(k)))turnTo(stopFor(k))})
+left.onclick=()=>{step(-1);if(stop===0&&!held)quiet(right)};right.onclick=()=>{step(1);if(stop===stops.length-1&&!held)quiet(left)}
+for(const k in tag)tag[k].addEventListener('focus',()=>{if(tag[k].classList.contains('away')||(ring(k)&&!seen(k)))turnTo(stopFor(k))})
 // a sideways swipe turns too; up and down stays with the page
-let sw=null,ate=0;hero.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;sw={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,yaw:S().yaw,t:performance.now()}})
+let sw=null,ate=0;hero.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;sw={x:e.clientX,x0:e.clientX,y:e.clientY,id:e.pointerId,on:false,yaw:S().yaw,t:performance.now()}})
 addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(!sw.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.2)return;sw.on=true;calmly();cancelAnimationFrame(turning);turning=0;sw.yaw=S().yaw;sw.x=e.clientX;hero.classList.add('held');return}
  if(calm.matches||!V.live)return;const lo=stops[0]*D,hi=stops.at(-1)*D;let y=sw.yaw-dx/S().f*.9;if(y<lo)y=lo-(lo-y)*.25;if(y>hi)y=hi+(y-hi)*.25;const lim=(ROUND.to-.5)*D-Math.atan(S().W/2/S().f);S().yaw=clamp(y,-lim,lim);put();V.draw();paint()})
-const let_=e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,on=sw.on;sw=null;if(!on)return;hero.classList.remove('held');ate=performance.now();turnTo(e.type==='pointercancel'?stop:Math.abs(dx)>28?stop-Math.sign(dx):stop,{ms:1300})};addEventListener('pointerup',let_);addEventListener('pointercancel',let_)
+const let_=e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x0,on=sw.on;sw=null;if(!on)return;hero.classList.remove('held');ate=performance.now();turnTo(e.type==='pointercancel'?stop:Math.abs(dx)>28?stop-Math.sign(dx):stop,{ms:1300})};addEventListener('pointerup',let_);addEventListener('pointercancel',let_)
 hero.addEventListener('click',e=>{if(performance.now()-ate<350){e.preventDefault();e.stopPropagation()}},true);hero.addEventListener('dragstart',e=>e.preventDefault())
-addEventListener('keydown',e=>{if(root.hidden||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]')||e.target.closest?.('form'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}})
+// Keep the browser's focus ring except on the arch picked by pointer.
+let pointed=null
+const clearPointed=()=>{pointed?.classList.remove('pointed');pointed=null}
+const ring=k=>tag[k]!==pointed&&tag[k].matches(':focus-visible')
+for(const k in tag){
+ const point=()=>{if(ring(k)&&document.activeElement===tag[k])return;clearPointed();pointed=tag[k];pointed.classList.add('pointed')}
+ tag[k].addEventListener('pointerdown',point)
+ tab[k]?.addEventListener('pointerdown',point)}
+addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.ctrlKey&&!e.metaKey)clearPointed()},true)
+addEventListener('keydown',e=>{if(root.hidden||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]')||e.target.closest?.('form'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d);const a=document.activeElement;if(a?.classList?.contains('tag')&&!seen(a.dataset.p))a.blur()}})
 
 // ---------- the light ----------
 // want: the arch that is asked for. shown: the arch whose words are on the sheet. u: how far each arch's light has come. q: how far the note has opened, from crooked and closed to straight and whole. m: the words themselves, when one arch follows another. e: the foot of the page
@@ -154,14 +167,16 @@ function invite(now){if(root.hidden){going=false;return}if(going&&now-seenAt<(lo
  swell=swell.filter(w=>now-w.t<SWELL);let moved=false;for(const k of OPEN){const w=swell.find(w=>w.k===k),z=near&&!busy?+(k===near&&k!==want):w?Math.sin(Math.PI*(now-w.t)/SWELL)**2:0,n=clamp(z,g[k]-d/420,g[k]+d/420);if(n!==g[k]){g[k]=n;moved=true;S().glim[IX[k]]=n}}hero.dataset.living=S().living
  if((moved||seen_||S().living)&&!raf&&!turning&&root.scrollTop<S().H)V.draw()}
 for(const k of OPEN)for(const e of[tag[k],tab[k]]){e.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse')near=k});e.addEventListener('pointerleave',()=>{if(near===k)near=null})}
-for(const k of OPEN){tag[k].addEventListener('focus',()=>{if(tag[k].matches(':focus-visible'))near=k});tag[k].addEventListener('blur',()=>{if(near===k)near=null})}
+for(const k of OPEN){tag[k].addEventListener('focus',()=>{if(ring(k))near=k});tag[k].addEventListener('blur',()=>{if(near===k)near=null})}
 
 // ---------- moving down the page, gently; a hand on the page always wins ----------
 let roll=0;const halt=()=>{cancelAnimationFrame(roll);roll=0};for(const n of['wheel','touchstart','pointerdown','keydown'])root.addEventListener(n,halt,{passive:true})
 function glide(y,ms=900){halt();const Y=()=>clamp(typeof y==='function'?y():y,0,root.scrollHeight-root.clientHeight);if(calm.matches||!ms){root.scrollTop=Y();return}const a=root.scrollTop,t0=performance.now();const f=n=>{const k=ease((n-t0)/ms),z=Y();if(Math.abs(z-a)<2)return;root.scrollTop=a+(z-a)*k;roll=k<1?requestAnimationFrame(f):0};roll=requestAnimationFrame(f)}
 // where to stand so that the arch is still above and the first words are below it
 const seat=()=>{const T=head.offsetHeight,s=S();if(!(want||shown))return 0;return Math.max(0,Math.min(note.top+(big?0:T)-b.clientHeight*(big?.6:.42),big?s.hy-s.f*(b.clientHeight<520?.02:.17)-T-10:s.hy-s.top-4))}
-let scroll=0;root.addEventListener('scroll',()=>{if(root.hidden)return;scroll=root.scrollTop;head.classList.toggle('solid',scroll>24)},{passive:true})
+// where the reader is in an open sheet is kept for the tab, so a reload comes back to the same place
+let scroll=0;const resume=()=>{try{const r=JSON.parse(sessionStorage.lhcRead||'null');if(r&&r.h===location.hash&&performance.getEntriesByType('navigation')[0]?.type==='reload')return r.y}catch{}return null}
+root.addEventListener('scroll',()=>{if(root.hidden)return;scroll=root.scrollTop;head.classList.toggle('solid',scroll>24);if(b.dataset.place)try{sessionStorage.lhcRead=JSON.stringify({h:location.hash,y:scroll})}catch{}},{passive:true})
 
 // ---------- showing ----------
 let keep=0,keepStop=0;const read={}
@@ -173,11 +188,11 @@ function make(){if(V)return;V=round($('.round'),ROUND,ARCHES,{lost:()=>{window._
 // n: a place. part: what the message is about. o.tap: a finger on the arch. o.enter: coming in from outside. o.back: coming in again, to where the visitor was. o.pop: the Back button
 function show(n,part,o={}){n={visit:'sunday'}[n]||n;preload();make();if(!o.enter)calmly();full=0
  if(o.enter){stop=mid;sized='';wait=0;requestAnimationFrame(invite);place();if(!o.back)root.scrollTop=0}
- if(part)start(part)
+ if(part)start(part);else if(n==='message'&&want!=='message'&&!o.pop)start('') // a general link to the form starts it on "A question", not on the topic of the last link
  const arch=has(n)?n:null,was=want;if(was&&o.leave)read[was]=root.scrollTop
  want=arch;rise=0;for(const k of OPEN)tag[k].setAttribute('aria-expanded',k===arch);if(arch)b.dataset.place=arch;else delete b.dataset.place
  titled(arch?name(n):t('Main hall'))
- if(o.enter){if(o.back){stop=keepStop;turnTo(stop,{now:1})}if(arch)turnTo(stopFor(arch),{now:1});now();if(o.back)root.scrollTop=keep;else if(arch){root.scrollTop=seat();quiet($('#h-'+n))}else{quiet($('h1'));if(!calm.matches&&V.live)approach()}return}
+ if(o.enter){if(o.back){stop=keepStop;turnTo(stop,{now:1})}if(arch)turnTo(stopFor(arch),{now:1});now();if(o.back)root.scrollTop=keep;else if(arch){root.scrollTop=resume()??seat();quiet($('#h-'+n))}else{quiet($('h1'));if(!calm.matches&&V.live)approach()}return}
  if(arch&&!seen(arch))turnTo(stopFor(arch))
  if(arch===was){if(!arch)glide(0,600);else if(!o.tap){glide(seat,700);quiet($('#h-'+n))}return go()}
  if(!arch){deep=root.scrollTop>note.top+(big?0:head.offsetHeight);if(deep&&calm.matches)after=()=>{root.scrollTop=0};else if(!deep)glide(0,760);if(!root.contains(document.activeElement)||document.activeElement.closest('.panels')||document.activeElement===root)quiet(tag[was])}

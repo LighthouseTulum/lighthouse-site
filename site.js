@@ -81,7 +81,8 @@ function route(e){const[name,part]=location.hash.slice(1).split('/'),now=b.datas
 addEventListener('popstate',route)
 // an arch: opening it is one step, so Back closes it again
 // a link among the words ("I'd like to join") is a step of its own, so Back returns to where the reading was
-const open=(n,o,part='')=>{const step=o.leave||!history.state?.row;history[step?'pushState':'replaceState']({at:'hall',row:o.leave?2:1},'','#'+n+(part&&'/'+part));hall.show(n,part,o)},shut=()=>{if(history.state?.row===1){tap=1;history.back()}else{history.replaceState({at:'hall'},'','#hall');hall.show('hall','',{tap:1})}}
+// an arch that was the first page of the visit (a direct link) has no row of its own: going on from it is a step from the words, so Close goes to the hall, not Back
+const open=(n,o,part='')=>{const lv=o.leave||(b.dataset.place&&!history.state?.row),step=lv||!history.state?.row;history[step?'pushState':'replaceState']({at:'hall',row:lv?2:history.state?.row||1},'','#'+n+(part&&'/'+part));hall.show(n,part,o)},shut=()=>{if(history.state?.row===1){tap=1;history.back()}else{history.replaceState({at:'hall'},'','#hall');hall.show('hall','',{tap:1})}}
 hall.rows((n,is)=>is?shut():open(n,{tap:1}))
 // the church's name at the top always leads back to the opening: the open sea, and the walk again
 function home(){history.pushState({at:'far'},'',location.pathname+location.search);document.title='Lighthouse Church Tulum'
