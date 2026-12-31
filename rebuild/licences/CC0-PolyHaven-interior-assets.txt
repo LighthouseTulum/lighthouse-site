@@ -1,0 +1,20 @@
+Poly Haven models and photographed surfaces used by the round church inside (build/interior/assets/)
+
+All of these are released by Poly Haven under CC0 1.0 (public domain: free for any use, no credit required).
+Licence text: https://creativecommons.org/publicdomain/zero/1.0/
+Each item's page: https://polyhaven.com/a/NAME
+
+Models (1k textures), each a folder with its .blend file and textures/:
+  potted_plant_01        https://polyhaven.com/a/potted_plant_01
+  round_wooden_table_01  https://polyhaven.com/a/round_wooden_table_01
+
+Surfaces (assets/tex/NAME_Diffuse.jpg, _Displacement.jpg, _Rough.jpg):
+  plastered_wall         https://polyhaven.com/a/plastered_wall
+  painted_plaster_wall   https://polyhaven.com/a/painted_plaster_wall
+  rosewood_veneer1       https://polyhaven.com/a/rosewood_veneer1
+  wood_table_001         https://polyhaven.com/a/wood_table_001
+  fabric_leather_01      https://polyhaven.com/a/fabric_leather_01
+
+These files are included in this folder, so nothing has to be downloaded to draw the church. The two .blend files were left as Poly Haven made them and may hold their authors' file paths.
+
+Not from Poly Haven: assets/sea94.png (made by build/interior/sea.mjs from the site's own scene), assets/holes.png and assets/pages.png (made by kit.py from numbers) and assets/photos/frame-1.jpg and frame-2.jpg (the church's own photographs, with their camera data removed).
