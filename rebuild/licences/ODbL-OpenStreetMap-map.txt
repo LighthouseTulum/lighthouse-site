@@ -1,0 +1,19 @@
+Map picture: site-v3g/img/map-lighthouse.webp (Where we meet)
+
+What it is: our own drawing (paper style, site palette), made from OpenStreetMap DATA. It contains no OpenStreetMap tile pictures.
+  The earlier version built from OpenStreetMap standard tiles is no longer shipped.
+
+Map data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL) 1.0
+  https://www.openstreetmap.org/copyright
+  https://opendatacommons.org/licenses/odbl/1-0/
+Credit shown on the picture itself: "(c) OpenStreetMap contributors" (bottom-left corner)
+
+Data fetched: one query to the Overpass API (https://overpass-api.de/api/interpreter) on 2026-12-29 at about 20:44 UTC,
+  data timestamp 2026-12-29T20:43:03Z, generic User-Agent with no personal details.
+  Content: roads (motorway to residential, plus every road within 1.5 km of the pin), railway, coastline, Parque Nacional Tulum boundary,
+  place names. Frame: zoom-12 view, 720x420 crop (origin 53,278 px of tile grid x1051 y1811), church at 20.2673261, -87.485148.
+  Query and response (overpass-query.txt, overpass-tulum-2026-12-29.json) are kept by the site's builders and are not part of this bundle.
+Drawn by us: the map style, pin, north arrow, labels and credit strip, with Pillow (the drawing script is not part of this bundle).
+  Typefaces used while drawing are system fonts (Georgia, Helvetica); no font file is shipped in the picture.
+Export: 1440x840 px (shown at 720x420), WebP.
+Nothing from OpenStreetMap or any other third party loads when the page opens; the picture is a file on our own server.

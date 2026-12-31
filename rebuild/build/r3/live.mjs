@@ -1,0 +1,3 @@
+// what the living scene loads, for one view. node live.mjs out w h t pass name [table]
+import {world} from './stills.mjs';import fs from 'fs';const[out,w,h,t,pass,name,extra]=process.argv.slice(2);const r=await world(+w,+h);try{const o=await r.p.evaluate(([t,p])=>live(t,{pass:p}),[+t,+pass]);for(const k in o)fs.writeFileSync(`${out}/${name}-${k}.png`,Buffer.from(o[k].split(',')[1],'base64'))
+ if(extra){fs.writeFileSync(`${out}/${extra}.json`,JSON.stringify(await r.p.evaluate(()=>poseTable())));const s=await r.p.evaluate(()=>shoreMap());fs.writeFileSync(`${out}/shore.png`,Buffer.from(s.png.split(',')[1],'base64'));console.log('shore',s.n,s.h,s.mx)}}finally{await r.close()}console.log('done')

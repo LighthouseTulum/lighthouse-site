@@ -1,0 +1,15 @@
+{
+  "name": "lighthouse-church-site-rebuild",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scripts that draw the pictures of the church site and tests that check the finished pages.",
+  "scripts": {
+    "install-browsers": "playwright install webkit chromium",
+    "test:pages": "node tests/v3-tests.mjs out webkit",
+    "test:note": "node tests/v3-note.mjs webkit",
+    "test:motion": "node tests/v3-motion.mjs out webkit"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

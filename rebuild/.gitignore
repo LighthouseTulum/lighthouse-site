@@ -1,0 +1,8 @@
+node_modules/
+out/
+build/textures/
+build/.render-lock
+site-v3g/
+.DS_Store
+.env*
+__pycache__/
