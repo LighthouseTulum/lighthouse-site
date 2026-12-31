@@ -79,3 +79,4 @@ form label{color:#071d27;display:block;margin-top:16px;font-weight:700}form{marg
 .words .locator{margin-top:14px}.mapcard{display:block;width:30rem;max-width:100%;border-radius:3px;overflow:hidden}.mapcard img{display:block;width:100%;height:auto;margin:0}.mapcard:focus-visible{outline:3px solid #176357;outline-offset:3px}
 
 .words ul.bul{margin:10px 0 0;padding:0 0 0 1.25em;max-width:38em}.words ul.bul li{margin-top:4px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

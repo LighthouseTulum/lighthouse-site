@@ -188,7 +188,7 @@ function make(){if(V)return;V=round($('.round'),ROUND,ARCHES,{lost:()=>{window._
 // n: a place. part: what the message is about. o.tap: a finger on the arch. o.enter: coming in from outside. o.back: coming in again, to where the visitor was. o.pop: the Back button
 function show(n,part,o={}){n={visit:'sunday'}[n]||n;preload();make();if(!o.enter)calmly();full=0
  if(o.enter){stop=mid;sized='';wait=0;requestAnimationFrame(invite);place();if(!o.back)root.scrollTop=0}
- if(part)start(part);else if(n==='message'&&want!=='message'&&!o.pop)start('') // a general link to the form starts it on "A question", not on the topic of the last link
+ if(part)start(part);else if(n==='message'&&!o.pop)start('') // a general link starts it on "A question"
  const arch=has(n)?n:null,was=want;if(was&&o.leave)read[was]=root.scrollTop
  want=arch;rise=0;for(const k of OPEN)tag[k].setAttribute('aria-expanded',k===arch);if(arch)b.dataset.place=arch;else delete b.dataset.place
  titled(arch?name(n):t('Main hall'))
